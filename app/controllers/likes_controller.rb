@@ -2,7 +2,7 @@ class LikesController < ApplicationController
   before_action :authenticate
 
   def create
-    comment = Comment.find(params[:comment_id])
+    comment = Comment.visible_to(@user).find(params[:comment_id])
     like = Like.create!(comment: comment, user: @user)
     render json: like
   end
